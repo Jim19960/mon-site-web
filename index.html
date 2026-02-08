@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Spent 6 Months Analyzing Every Top Funnel I Could Find. Here's What I Discovered...</title>
+    <meta name="description" content="The hidden patterns behind every high-converting funnel—and why nobody's teaching them">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;800&family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #e67e22;
+            --accent-dark: #d35400;
+            --light-bg: #fdfaf6;
+            --white: #ffffff;
+            --border: #ddd;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', -apple-system, sans-serif;
+            background: var(--light-bg);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 18px;
+        }
+        
+        .hero-banner {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .hero-banner .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 2px 40px rgba(0,0,0,0.08);
+        }
+        
+        .header {
+            padding: 60px 50px 50px;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .pre-headline {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .headline {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 48px;
+            line-height: 1.2;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .subheadline {
+            font-size: 22px;
+            color: var(--text-light);
+            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+        
+        .author-line {
+            font-size: 16px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            padding-top: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .author-line strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 50px 50px 40px;
+        }
+        
+        .content p {
+            margin-bottom: 25px;
+            font-size: 19px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+        
+        .content p.opener::first-letter {
+            font-family: 'Bitter', serif;
+            font-size: 75px;
+            line-height: 0.9;
+            float: left;
+            margin: 5px 12px 0 0;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        
+        .content strong {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .content em {
+            font-style: italic;
+        }
+        
+        .moment-box {
+            background: #fff5eb;
+            border: 3px solid var(--accent);
+            padding: 35px;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .moment-box::before {
+            content: '💡';
+            position: absolute;
+            top: -20px;
+            left: 35px;
+            background: var(--white);
+            padding: 0 10px;
+            font-size: 32px;
+        }
+        
+        .moment-box p {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.7;
+            color: var(--primary);
+            margin: 0;
+        }
+        
+        .epiphany-quote {
+            background: var(--primary);
+            color: var(--white);
+            padding: 50px 45px;
+            margin: 50px 0;
+            text-align: center;
+            border-left: 6px solid var(--accent);
+        }
+        
+        .epiphany-quote p {
+            font-family: 'Bitter', serif;
+            font-size: 28px;
+            line-height: 1.5;
+            font-weight: 600;
+            font-style: italic;
+            margin: 0;
+            color: white;
+        }
+        
+        h2 {
+            font-family: 'Bitter', serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 55px 0 25px;
+            line-height: 1.3;
+        }
+        
+        h3 {
+            font-family: 'Bitter', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 40px 0 20px;
+            line-height: 1.3;
+        }
+        
+        .observation-box {
+            background: var(--light-bg);
+            border-left: 5px solid var(--accent);
+            padding: 30px 35px;
+            margin: 35px 0;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+        
+        .observation-box .label {
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .funnel-examples {
+            margin: 35px 0;
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .funnel-item {
+            padding: 25px 30px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .funnel-item:last-child {
+            border-bottom: none;
+        }
+        
+        .funnel-item-header {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .funnel-item-detail {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .funnel-item-detail .stat {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .discovery-list {
+            list-style: none;
+            margin: 30px 0;
+            padding: 0;
+        }
+        
+        .discovery-list li {
+            padding: 18px 18px 18px 55px;
+            margin: 18px 0;
+            background: #fff5eb;
+            border-left: 4px solid var(--accent);
+            position: relative;
+            font-size: 18px;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+        
+        .discovery-list li::before {
+            content: '→';
+            position: absolute;
+            left: 20px;
+            color: var(--accent);
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .check-list {
+            list-style: none;
+            margin: 30px 0;
+            padding: 0;
+        }
+        
+        .check-list li {
+            padding-left: 35px;
+            margin: 18px 0;
+            position: relative;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+        
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .pattern-reveal {
+            background: var(--primary);
+            color: var(--white);
+            padding: 45px 40px;
+            margin: 50px 0;
+            border-radius: 4px;
+        }
+        
+        .pattern-reveal h3 {
+            color: var(--accent);
+            margin-top: 0;
+            font-size: 28px;
+        }
+        
+        .pattern-reveal p {
+            color: var(--white);
+            margin: 15px 0;
+        }
+        
+        .product-section {
+            background: var(--light-bg);
+            padding: 55px 45px;
+            margin: 60px 0;
+            border-top: 3px solid var(--accent);
+            border-bottom: 3px solid var(--accent);
+            text-align: center;
+        }
+        
+        .product-section h2 {
+            margin-top: 0;
+        }
+        
+        .product-visual {
+            margin: 40px 0;
+        }
+        
+        .product-box {
+            display: inline-block;
+            background: var(--white);
+            border: 3px solid var(--primary);
+            padding: 40px 35px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            max-width: 450px;
+        }
+        
+        .product-label {
+            background: var(--accent);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 8px 16px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .product-title {
+            font-family: 'Bitter', serif;
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        
+        .product-pages {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .page-visual {
+            width: 50px;
+            height: 70px;
+            background: linear-gradient(to bottom, #f5f5f5 0%, #e0e0e0 100%);
+            border: 2px solid var(--border);
+        }
+        
+        .cta-wrapper {
+            text-align: center;
+            padding: 50px 0;
+            margin: 40px 0;
+            margin-top: 10px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 24px 65px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 6px 0 var(--accent-dark), 0 10px 25px rgba(230, 126, 34, 0.4);
+            transform-origin: center;
+            animation: torsionOscillation 2.5s ease-in-out infinite;
+            will-change: transform;
+        }
+        
+        .cta-button:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #b44a00, 0 13px 30px rgba(230, 126, 34, 0.5);
+        }
+        
+        .cta-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 var(--accent-dark), 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+        
+        .cta-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 18px;
+            font-style: italic;
+        }
+
+         /* Texte compensé pour rester droit */
+.cta-button span,
+.cta-button strong {
+  display: inline-block;
+  animation: counterOscillation 1s ease-in-out infinite;
+}
+
+/* Animation principale : gauche ↗ droite ↘ puis inverse */
+@keyframes torsionOscillation {
+  0%   { transform: rotateZ(0deg); }
+  20%  { transform: rotateZ(2.8deg); }   /* gauche ↑ droite ↓ */
+  
+  60%  { transform: rotateZ(-2.8deg); }  /* gauche ↓ droite ↑ */
+  80%  { transform: rotateZ(0deg); }
+  100% { transform: rotateZ(0deg); }
+}
+
+/* Contre-rotation du texte */
+@keyframes counterOscillation {
+  0%   { transform: rotateZ(0deg); }
+  20%  { transform: rotateZ(-3.8deg); }
+  40%  { transform: rotateZ(0deg); }
+  60%  { transform: rotateZ(3.8deg); }
+  80%  { transform: rotateZ(0deg); }
+  100% { transform: rotateZ(0deg); }
+}
+
+.cta-button:hover,
+.cta-button:focus,
+.cta-button:active{
+  animation: none !important;
+  transform: none !important;
+}
+
+
+
+        
+        .social-proof {
+            background: #fff5eb;
+            border: 2px dashed var(--accent);
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .social-proof p {
+            font-size: 19px;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .social-number {
+            font-family: 'Bitter', serif;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 0 5px;
+        }
+        
+        .price-box {
+            background: var(--white);
+            border: 3px solid var(--accent);
+            padding: 35px;
+            margin: 40px 20px;
+            text-align: center;
+        }
+        
+        .price-strikethrough {
+            font-size: 20px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-bottom: 10px;
+        }
+        
+        .price-current {
+            font-family: 'Bitter', serif;
+            font-size: 64px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin: 15px 0;
+        }
+        
+        .price-detail {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-top: 12px;
+        }
+        
+        .inside-box {
+            background: var(--light-bg);
+            padding: 45px 40px;
+            margin: 50px 0;
+        }
+        
+        .inside-item {
+            border-bottom: 2px solid var(--border);
+            padding: 30px 0;
+        }
+        
+        .inside-item:last-child {
+            border-bottom: none;
+        }
+        
+        .inside-item h4 {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .inside-item p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text);
+            margin: 8px 0 8px 25px;
+        }
+
+        .comparison {
+            margin: 45px 0;
+            border: 2px solid var(--border);
+        }
+        
+        .comp-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .comp-row:last-child {
+            border-bottom: none;
+        }
+        
+        .comp-cell {
+            padding: 22px 25px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+        
+        .comp-head {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 700;
+            text-align: center;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .before {
+            background: #fff5f5;
+            border-right: 2px solid var(--border);
+        }
+        
+        .after {
+            background: #f5fff5;
+        }
+        
+        .guarantee {
+            background: #e8f5e9;
+            border: 4px solid #4caf50;
+            padding: 50px 40px;
+            margin: 55px 0;
+            text-align: center;
+        }
+        
+        .guarantee-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .guarantee h3 {
+            color: #2e7d32;
+            margin: 0 0 20px 0;
+            font-size: 30px;
+        }
+        
+        .guarantee p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 12px 0;
+        }
+        
+        .faq-item {
+            border-bottom: 2px solid var(--border);
+            padding: 30px 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-q {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        
+        .faq-a {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text);
+        }
+        
+        .urgency-box {
+            background: var(--primary);
+            color: var(--white);
+            padding: 45px 40px;
+            margin: 55px 0;
+            text-align: center;
+        }
+        
+        .urgency-box h3 {
+            color: var(--accent);
+            margin: 0 0 20px 0;
+        }
+        
+        .urgency-box p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+        
+        .urgency-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 35px 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'Bitter', serif;
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+        
+        .ps-section {
+            background: var(--light-bg);
+            border-left: 4px solid var(--accent);
+            padding: 35px 40px;
+            margin: 55px 0;
+            font-style: italic;
+        }
+        
+        .ps-section p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 15px 0;
+            color: var(--text);
+        }
+        
+        .ps-section strong {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 70px;
+        }
+        
+        @media (max-width: 768px) {
+            .header,
+            .content,
+            .product-section,
+            .inside-box,
+            .guarantee,
+            .urgency-box,
+            .ps-section {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+            
+            .headline {
+                font-size: 36px;
+            }
+            
+            .subheadline {
+                font-size: 19px;
+            }
+            
+            h2 {
+                font-size: 30px;
+            }
+            
+            .cta-button {
+                width: 100%;
+                padding: 20px 40px;
+                font-size: 24px;
+            }
+            
+            .comp-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .before {
+                border-right: none;
+                border-bottom: 2px solid var(--border);
+            }
+            
+            .urgency-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .price-current {
+                font-size: 52px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-banner">
+        <span class="highlight">153 spots left</span> at this introductory price
+    </div>
+
+    <div class="container">
+        <section class="header">
+            <div class="pre-headline">What I Discovered After 6 Months of Research</div>
+            <h1 class="headline">I Spent 6 Months Analyzing Every Top Funnel I Could Find. Here's What I Discovered...</h1>
+            <p class="subheadline">The 30 hidden patterns that separate high-converting funnels from failures—and why nobody's teaching them</p>
+            <div class="author-line">
+                <strong>A Research Report</strong> from someone who got obsessed with finding the truth<br>
+                <em>Read time: 11 minutes • Could save you years of trial and error</em>
+            </div>
+        </section>
+
+        <article class="content">
+            <p class="opener">I had a problem.</p>
+            
+            <p>I was learning about funnels—watching videos, taking courses, reading case studies—and <strong>everyone was saying something different</strong>.</p>
+            
+            <p>One guru said: "It's all about the headline."<br>
+            Another said: "No, it's about social proof."<br>
+            A third said: "You need urgency and scarcity."</p>
+            
+            <p>They all had screenshots showing their "results." They all had templates to sell. They all claimed to have "the secret."</p>
+            
+            <p>But when I looked at the funnels they were <em>actually</em> using—not the ones they were teaching—I noticed something strange.</p>
+            
+            <div class="moment-box">
+                <p>The funnels that were WORKING didn't match what they were TEACHING.</p>
+            </div>
+            
+            <p>That's when I decided to do something different.</p>
+            
+            <p>Instead of taking another course, I was going to <strong>study the funnels themselves</strong>.</p>
+            
+            <h2>The 6-Month Research Project</h2>
+            
+            <p>I made a simple decision: I would analyze every successful funnel I could find and document what they had in common.</p>
+            
+            <p>Not what the "experts" SAID worked. What actually DID work.</p>
+            
+            <p>I started with the obvious ones—the big names everyone knows. Then I went deeper:</p>
+            
+            <div class="discovery-list">
+                <li>Coaching funnels doing $100K+ per month</li>
+                <li>Info product launches hitting 7-figures</li>
+                <li>SaaS companies with 15%+ trial-to-paid conversion</li>
+                <li>E-commerce brands scaling with funnels</li>
+                <li>High-ticket service providers booking calls at 25%+</li>
+            </div>
+            
+            <p>Every day for six months, I would spend 2-3 hours just <em>studying</em>.</p>
+            
+            <p>I created a spreadsheet. I took screenshots. I documented every element, every sequence, every psychological trigger.</p>
+            
+            <p><strong>I analyzed 284 funnels in total.</strong></p>
+            
+            <h2>What I Found Changed Everything</h2>
+            
+            <p>Around month three, I started seeing patterns.</p>
+            
+            <p>Not "tactics" or "tricks." <em>Patterns</em>.</p>
+            
+            <p>Repeating sequences that showed up again and again, regardless of industry, product, or price point.</p>
+            
+            <div class="observation-box">
+                <span class="label">Observation #1</span>
+                <p>A coaching funnel converting at 12% and a SaaS trial page converting at 18% looked completely different on the surface—but they used the EXACT SAME psychological sequence.</p>
+            </div>
+            
+            <div class="observation-box">
+                <span class="label">Observation #2</span>
+                <p>Funnels that "broke the rules" (no social proof, long copy, weird designs) still converted well IF they had the right patterns in place.</p>
+            </div>
+            
+            <div class="observation-box">
+                <span class="label">Observation #3</span>
+                <p>Template-based funnels that looked "perfect" failed miserably when they were missing key patterns—even if they had great design and copy.</p>
+            </div>
+            
+            <p>By month five, I had documented <strong>30 distinct patterns</strong>.</p>
+            
+            <div class="epiphany-quote">
+                <p>"These aren't tactics. These are psychological frameworks. And they appear in EVERY funnel that actually converts."</p>
+            </div>
+            
+            <h2>Let Me Show You What I Mean</h2>
+            
+            <p>Here are just THREE examples from my research:</p>
+            
+            <div class="funnel-examples">
+                <div class="funnel-item">
+                    <div class="funnel-item-header">Pattern #7: "The Value Ladder Reveal"</div>
+                    <div class="funnel-item-detail">
+                        Found in: 87% of coaching funnels converting above 10%<br>
+                        Example conversion lift: <span class="stat">One marketer went from 2.1% to 9.4%</span> by adding this ONE pattern to an existing funnel
+                    </div>
+                </div>
+                
+                <div class="funnel-item">
+                    <div class="funnel-item-header">Pattern #18: "The Belief Shift Sequence"</div>
+                    <div class="funnel-item-detail">
+                        Found in: 93% of high-ticket funnels ($3K+)<br>
+                        Example conversion lift: <span class="stat">A consulting firm increased qualified calls by 340%</span> using this pattern
+                    </div>
+                </div>
+                
+                <div class="funnel-item">
+                    <div class="funnel-item-header">Pattern #24: "The Micro-Commitment Path"</div>
+                    <div class="funnel-item-detail">
+                        Found in: 76% of SaaS trial funnels with 15%+ conversion<br>
+                        Example conversion lift: <span class="stat">One SaaS company got 2,400 trials in 30 days</span> after implementing this pattern
+                    </div>
+                </div>
+            </div>
+            
+            <p>These aren't "copywriting formulas" or "design best practices."</p>
+            
+            <p>They're <strong>decision-making frameworks</strong> that guide people from skepticism to purchase.</p>
+            
+            <h2>Why Nobody Teaches These Patterns</h2>
+            
+            <p>Here's what I realized:</p>
+            
+            <p>Most "funnel experts" are teaching WHAT they built, not WHY it works.</p>
+            
+            <p>They give you their template. Their swipe file. Their "proven funnel."</p>
+            
+            <p>But they never teach you to <em>see the patterns</em> beneath the surface.</p>
+            
+            <div class="pattern-reveal">
+                <h3>Because if you could see the patterns...</h3>
+                <p>You wouldn't need their templates anymore.</p>
+                <p>You wouldn't need to buy their next course.</p>
+                <p>You'd be able to BUILD your own high-converting funnels from scratch.</p>
+                <p><strong>And that's not a good business model for them.</strong></p>
+            </div>
+            
+            <p>But here's the thing:</p>
+            
+            <p>Once you understand patterns, <strong>everything changes</strong>.</p>
+            <h3>Suddenly:</h3>
+            
+            <div class="check-list">
+                <li>You can look at any funnel and instantly see what's working (or what's broken)</li>
+                <li>You can build funnels for ANY offer without needing a template</li>
+                <li>You understand WHY certain elements convert and others don't</li>
+                <li>You can diagnose low conversion rates in minutes instead of weeks</li>
+                <li>Every funnel you build teaches you more because you're learning principles, not tactics</li>
+            </div>
+            
+            <p>It's like having X-ray vision for funnels.</p>
+            
+            <h2>I Tested These Patterns (So You Don't Have To)</h2>
+            
+            <p>After documenting all 30 patterns, I started testing them.</p>
+            
+            <p>Not on my own funnels (I was just starting out). But I shared them with people who WERE running funnels:</p>
+            
+            <div class="discovery-list">
+                <li>A friend's coaching funnel went from 1.8% to 11.2% using patterns #3, #14, and #22</li>
+                <li>A local business owner's lead gen page jumped from 4% to 19% with pattern #7 alone</li>
+                <li>An info product creator did $47K in a week using a combination of patterns #9 and #27</li>
+                <li>A consultant started booking 8-10 calls per week (up from 2-3) using patterns #5 and #30</li>
+            </div>
+            
+            <p>These weren't my results—I was still learning.</p>
+            
+            <p>But watching OTHER people succeed using these patterns convinced me: <strong>this was real</strong>.</p>
+            
+            <div class="epiphany-quote">
+                <p>"Patterns are universal. Once you see them, you can apply them anywhere."</p>
+            </div>
+        </article>
+
+        <div class="product-section">
+            <h2>I've Documented All 30 Patterns<br>(So You Can Skip 6 Months of Research)</h2>
+            
+            <div class="product-visual">
+                <div class="product-box">
+                    <div class="product-label">Complete Research Report</div>
+                    <div class="product-title">
+                        30 FUNNEL PATTERNS<br>
+                        EVERY MARKETER<br>
+                        SHOULD KNOW
+                    </div>
+                    <div class="product-pages">
+                        <div class="page-visual"></div>
+                        <div class="page-visual"></div>
+                        <div class="page-visual"></div>
+                        <div class="page-visual"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="font-size: 20px; font-weight: 600; margin-top: 35px; line-height: 1.7;">
+                Everything I learned from analyzing 284 high-converting funnels—condensed into a simple, actionable pattern library you can use starting today.
+            </p>
+        </div>
+
+        <div class="social-proof">
+            <p>
+                <span class="social-number">2,847</span> marketers have already discovered these patterns<br>
+                <small style="font-size: 15px; color: #7f8c8d; font-weight: 400;">(without spending 6 months on research)</small>
+            </p>
+        </div>
+
+        <div class="cta-wrapper">
+            <a href="checkout.html" class="cta-button">👉 Yes! Show Me The Patterns</a>
+            <p class="cta-subtitle">Instant access • Digital download • 100% secure</p>
+        </div>
+
+        <article class="content">
+            <h2>Here's Exactly What You're Getting</h2>
+            
+            <div class="inside-box">
+                <div class="inside-item">
+                    <h4>📖 The Complete 30-Pattern Library</h4>
+                    <p>Every pattern documented in crystal-clear detail</p>
+                    <p>The psychology behind why each pattern works</p>
+                    <p>When to use each pattern (and when NOT to)</p>
+                    <p>Real examples from my research showing patterns in action</p>
+                    <p>30+ pages of pure, actionable insight</p>
+                </div>
+                
+                <div class="inside-item">
+                    <h4>🎥 Pattern Recognition Video Training</h4>
+                    <p>Learn to spot patterns in under 60 seconds</p>
+                    <p>Watch me analyze real funnels live</p>
+                    <p>Understand pattern combinations and sequences</p>
+                    <p>Develop the analytical "eye" I developed during my research</p>
+                    <p>3 video modules + pattern identification cheat sheets</p>
+                </div>
+                
+                <div class="inside-item">
+                    <h4>🧠 Implementation Frameworks</h4>
+                    <p>Decision trees for choosing the right patterns</p>
+                    <p>Pattern stacking formulas for different offer types</p>
+                    <p>Troubleshooting guide for underperforming funnels</p>
+                    <p>Cold vs. warm traffic pattern strategies</p>
+                    <p>Step-by-step application templates</p>
+                </div>
+                
+                <div class="inside-item">
+                    <h4>♾️ Lifetime Access + All Future Updates</h4>
+                    <p>Keep forever, reference anytime you need it</p>
+                    <p>New patterns I discover added FREE</p>
+                    <p>All future updates included at no cost</p>
+                    <p>No subscription, no recurring fees, ever</p>
+                </div>
+            </div>
+            
+            <h2>This Works For ANY Business Model</h2>
+            
+            <p>Because patterns are based on psychology (not industry-specific tactics), they work everywhere:</p>
+            
+            <div class="check-list">
+                <li>Coaching and consulting offers (low-ticket and high-ticket)</li>
+                <li>Info products, courses, and digital downloads</li>
+                <li>SaaS products and software trials</li>
+                <li>E-commerce and physical products</li>
+                <li>Lead generation and appointment booking</li>
+                <li>Webinar registration and event funnels</li>
+                <li>B2B services and enterprise sales</li>
+            </div>
+            
+            <p>The surface tactics might change, but <strong>the underlying patterns stay the same</strong>.</p>
+        </article>
+
+        <div class="cta-wrapper">
+            <a href="checkout.html" class="cta-button">👉 Yes! Show Me The Patterns</a>
+        </div>
+
+        <article class="content">
+            <h2>The Transformation You'll Experience</h2>
+            
+            <p>Here's what changes when you understand patterns instead of just copying templates:</p>
+            
+            <div class="comparison">
+                <div class="comp-row">
+                    <div class="comp-cell comp-head">Before (Template Approach)</div>
+                    <div class="comp-cell comp-head">After (Pattern Recognition)</div>
+                </div>
+                <div class="comp-row">
+                    <div class="comp-cell before">Guessing which elements to include</div>
+                    <div class="comp-cell after">Knowing exactly what needs to be there</div>
+                </div>
+                <div class="comp-row">
+                    <div class="comp-cell before">Copying without understanding why</div>
+                    <div class="comp-cell after">Building with strategic intent</div>
+                </div>
+                <div class="comp-row">
+                    <div class="comp-cell before">Starting from scratch every time</div>
+                    <div class="comp-cell after">Building on proven psychological frameworks</div>
+                </div>
+                <div class="comp-row">
+                    <div class="comp-cell before">Can't explain why funnels fail</div>
+                    <div class="comp-cell after">Diagnosing issues in 60 seconds or less</div>
+                </div>
+                <div class="comp-row">
+                    <div class="comp-cell before">Dependent on "experts" and courses</div>
+                    <div class="comp-cell after">Self-sufficient and confident</div>
+                </div>
+                <div class="comp-row">
+                    <div class="comp-cell before">Each funnel is a gamble</div>
+                    <div class="comp-cell after">Each funnel gets better than the last</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="content">
+            <h2>Is This Right For You?</h2>
+            
+            <p>This pattern library is for you if:</p>
+            
+            <div class="check-list">
+                <li>You're learning about funnels and want to understand them deeply (not just copy)</li>
+                <li>You're tired of conflicting advice from different "experts"</li>
+                <li>You want to build funnels based on psychology, not guesswork</li>
+                <li>You're willing to invest time learning (not looking for a quick hack)</li>
+                <li>You want knowledge that compounds over your entire career</li>
+            </div>
+            
+            <h3>Perfect For:</h3>
+            
+            <div class="discovery-list">
+                <li>Beginners who want to learn the RIGHT way from day one</li>
+                <li>Marketers who build funnels for themselves or clients</li>
+                <li>Coaches and consultants launching their offers</li>
+                <li>Anyone who wants to understand WHY funnels convert</li>
+                <li>People serious about mastering marketing fundamentals</li>
+            </div>
+            
+            <h2>What This Is NOT</h2>
+            
+            <p>Let me be clear about what you're <em>not</em> getting:</p>
+            
+            <div class="discovery-list">
+                <li>This is NOT a collection of copy-paste templates</li>
+                <li>This is NOT a software tool or automation system</li>
+                <li>This is NOT a swipe file of competitor funnels</li>
+                <li>This is NOT a "done for you" service</li>
+                <li>This is NOT a quick hack requiring zero thinking</li>
+            </div>
+            
+            <div class="moment-box">
+                <p>This is pattern education. Deep understanding. The kind of knowledge that makes you BETTER with every funnel you encounter.</p>
+            </div>
+            
+            <p>If you're looking for shortcuts, this isn't for you.</p>
+            
+            <p>If you're looking for <strong>real understanding</strong>, keep reading.</p>
+        
+
+<h2>A Reasonable Investment</h2>
+            
+            <p>Here's what this is worth:</p>
+            
+            <p>I spent six months doing this research. If I charged for my time at even $50/hour (which is low for marketing expertise), that's over $10,000 in research costs.</p>
+            
+            <p>Similar pattern libraries and frameworks from marketing experts sell for $497 to $1,997.</p>
+            
+            <p>But I'm not going to charge you anything close to that.</p>
+</article>
+
+        <div class="cta-wrapper">
+            <div class="price-box">
+                <div class="price-strikethrough">Value of 6 months research: Priceless</div>
+                <div class="price-current">Today: $47</div>
+                <div class="price-detail">One-time payment • Instant digital access</div>
+            </div>
+            <a href="checkout.html" class="cta-button">👉 Yes! Show Me The Patterns</a>
+            <p class="cta-subtitle">🔒 100% Secure Checkout • 💳 100% money-back guarantee</p>
+        </div>
+
+        <article class="content">
+            <h2>Common Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-q">Do I need experience with funnels to use this?</div>
+                <div class="faq-a">No. In fact, learning patterns FIRST (before bad habits form) is ideal. Everything is explained in simple, clear language with practical examples.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-q">Can I apply this to my business right away?</div>
+                <div class="faq-a">Absolutely. The patterns work for any offer, any niche, any business model. Many people report improvements after applying just 1-2 patterns.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-q">Do you show real funnels or just theory?</div>
+                <div class="faq-a">You learn universal patterns, not specific examples. This makes your knowledge timeless and applicable to any funnel, any market, any situation.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-q">Will this work in my specific industry?</div>
+                <div class="faq-a">Yes. These patterns are based on human psychology, which doesn't change by industry. They work for B2B, B2C, services, products—anywhere humans make decisions.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-q">Is this ethical? Am I "copying" others?</div>
+                <div class="faq-a">You're learning psychological frameworks, not copying specific funnels. It's like learning persuasion principles or storytelling techniques—completely ethical and educational.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-q">What if this doesn't work for me?</div>
+                <div class="faq-a">You have 7 days to test everything. If you're not satisfied for ANY reason, email us for a full refund. No questions, no hassle.</div>
+            </div>
+        </article>
+
+        <div class="guarantee">
+            <div class="guarantee-icon">🛡️</div>
+            <h3>My Personal 7-Day Guarantee</h3>
+            <p>I spent 6 months researching these patterns.</p>
+            <p>You're getting them for $47.</p>
+            <p>If they don't completely change how you understand and build funnels—if you're unsatisfied for ANY reason—just email me within 7 days.</p>
+            <p style="font-weight: 700; font-size: 19px; margin-top: 20px;">I'll refund every penny. No questions. No hassle.</p>
+            <p>That's how confident I am in the value of this research.</p>
+        </div>
+
+        <div class="cta-wrapper">
+            <a href="checkout.html" class="cta-button">👉 Yes! Show Me The Patterns</a>
+        </div>
+
+        <div class="urgency-box">
+            <h3>Current Availability Update</h3>
+            <p>This $47 introductory price is only available to the first 3,000 members.</p>
+            <p>Once we hit that number, the price increases to $97.</p>
+            
+            <div class="urgency-stats">
+                <div class="stat">
+                    <span class="stat-value">2,847</span>
+                    <div class="stat-label">Current Members</div>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">153</span>
+                    <div class="stat-label">Spots Remaining</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 25px; font-size: 17px;">I'm not saying this to pressure you. The community is growing, and the pricing structure is real.</p>
+        </div>
+
+        <article class="content" id="order">
+            <h2>One Final Thought...</h2>
+            
+            <p>I spent 6 months analyzing 284 funnels to discover these patterns.</p>
+            
+            <p>I documented everything. I tested it with real businesses. I saw the results.</p>
+            
+            <p>And now you can get all of it for less than two movie tickets.</p>
+            
+            <div class="moment-box">
+                <p>The only question is: Do you want to keep guessing... or do you want to actually UNDERSTAND why funnels convert?</p>
+            </div>
+            
+            <p>You have two paths:</p>
+            
+            <p><strong>Path 1:</strong> Keep taking courses. Keep copying templates. Keep hoping your next funnel works.</p>
+            
+            <p><strong>Path 2:</strong> Invest $47 in pattern mastery. Learn to see what 97% of marketers never see. Build with confidence instead of hope.</p>
+            
+            <p style="text-align: center; font-size: 22px; font-weight: 700; margin: 45px 0 40px; line-height: 1.6;">
+                For $47, you get 6 months of research condensed into an actionable system.<br><br>
+                That's not just a good deal. That's a shortcut to mastery.
+            </p>
+        </article>
+
+        <div class="cta-wrapper" style="padding-bottom: 60px;">
+            <a href="checkout.html" class="cta-button">👉 Yes! Show Me The Patterns</a>
+            <p class="cta-subtitle">🔒 Secure • 💳 Guaranteed • ⚡ Instant Access</p>
+        </div>
+
+        <div class="ps-section">
+            <p><strong>P.S.</strong> — I spent 6 months researching these patterns so you don't have to. For $47, you get everything I learned—condensed into a simple system you can use today.</p>
+            
+            <p><strong>P.P.S.</strong> — You're protected by my 7-day guarantee. Test the patterns. Apply them. See the results. If you're not satisfied, you get every penny back.</p>
+            
+            <p><strong>P.P.P.S.</strong> — Only 153 spots left at $47. After that, the price goes to $97. The community is growing fast.</p>
+        </div>
+
+        <div class="cta-wrapper" style="padding-top: 35px; padding-bottom: 70px;">
+            <a href="checkout.html" class="cta-button">👉 Yes! Show Me The Patterns</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 • All Rights Reserved • Privacy Policy • Terms of Service
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Checkout — 30 Funnel Patterns Library</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══ RESET ════════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* ═══ DESIGN TOKENS (matched 1:1 from V11) ════════════ */
+:root {
+    --bg-outer:     #d6cfc4;
+    --bg-page:      #faf7f2;
+    --bg-envelope:  #e8e0d4;
+    --dark:         #2c2420;
+    --warm:         #3b2f2f;
+    --text-body:    #3a3028;
+    --text-mid:     #5a4a3d;
+    --text-sub:     #6b5b4e;
+    --text-muted:   #8a7e72;
+    --text-faint:   #b0a498;
+    --gold:         #b5845a;
+    --gold-light:   #c9a96e;
+    --rule:         #d4ccc0;
+    --rule-light:   #eee8df;
+    --rule-mid:     #e0d8cc;
+    --green:        #2d5016;
+    --green-bg:     #eef5e8;
+}
+
+/* ═══ BASE ═════════════════════════════════════════════ */
+html { font-size:16px; -webkit-font-smoothing:antialiased; }
+
+body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--bg-outer);
+    background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+/* ═══ TOP STRIP ═════════════════════════════════════════ */
+.top-strip {
+    background: var(--warm);
+    padding: 11px 0;
+    text-align: center;
+}
+.top-strip span {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 2.2px;
+}
+
+/* ═══ CHECKOUT LAYOUT ══════════════════════════════════ */
+.checkout-page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 44px 20px 100px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 36px;
+    align-items: start;
+}
+
+/* ═══ LEFT COL — ORDER SUMMARY ═════════════════════════ */
+.order-col {
+    background: var(--bg-page);
+    box-shadow: 0 2px 40px rgba(44,36,32,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* envelope fold — same as V11 */
+.order-col::before {
+    content: '';
+    display: block;
+    height: 22px;
+    background: linear-gradient(180deg, var(--bg-envelope) 0%, var(--bg-page) 100%);
+    border-bottom: 1px solid var(--rule-mid);
+}
+
+.order-head {
+    padding: 30px 36px 0;
+}
+.order-head .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.8px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+.order-head h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+.order-head .subtitle {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text-sub);
+    line-height: 1.55;
+}
+
+/* rules */
+.rule       { height:1px; background:var(--rule); margin:24px 36px; }
+.rule-short { width:48px; height:2px; background:var(--gold); margin:0 36px 22px; }
+
+/* includes */
+.includes { padding: 0 36px; }
+.includes-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+.include-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule-light);
+}
+.include-row:last-child { border-bottom: none; }
+.include-check {
+    color: var(--gold);
+    font-size: 17px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 700;
+}
+.include-content strong {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 3px;
+}
+.include-content span {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ═══ ORDER BUMP ═══════════════════════════════════════ */
+.bump-wrapper {
+    margin: 28px 36px 0;
+    padding: 22px 22px 22px 18px;
+    background: linear-gradient(135deg, #fdf9f4 0%, #f5f0e8 100%);
+    border: 1.5px dashed var(--gold);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+}
+.bump-wrapper:hover { background: linear-gradient(135deg, #faf5ee 0%, #ede7db 100%); }
+
+/* animated arrow — points to checkbox, pulses gently */
+.bump-wrapper::before {
+    content: '→';
+    position: absolute;
+    left: -32px;
+    top: 26px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    animation: arrowPulse 1.8s ease-in-out infinite;
+    transition: opacity 0.2s;
+}
+.bump-wrapper.checked::before {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes arrowPulse {
+    0%, 100% { transform: translateX(0); opacity: 0.7; }
+    50%      { transform: translateX(4px); opacity: 1; }
+}
+
+/* second bump — spacing adjustment */
+.bump-wrapper + .bump-wrapper {
+    margin-top: 18px;
+}
+
+/* native checkbox hidden */
+.bump-wrapper input[type="checkbox"] {
+    position: absolute; opacity:0; width:0; height:0;
+}
+
+/* custom checkbox face */
+.bump-check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--gold);
+    background: #fff;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+    pointer-events: none;
+}
+.bump-wrapper.checked .bump-check {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+.bump-wrapper.checked .bump-check::after {
+    content: '✓';
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+}
+
+.bump-content .bump-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+.bump-content h4 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 5px;
+    line-height: 1.35;
+}
+.bump-content p {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.55;
+    margin-bottom: 8px;
+}
+.bump-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 4px;
+}
+.bump-price .now  { font-family:'Lora',serif; font-size:21px; font-weight:700; color:var(--dark); }
+.bump-price .was  { font-size:14px; color:var(--text-faint); text-decoration:line-through; }
+.bump-price .save {
+    font-family:'Inter',sans-serif; font-size:10px; font-weight:700;
+    color:var(--green); background:var(--green-bg); padding:2px 7px; border-radius:2px;
+}
+
+/* ═══ PRICE SUMMARY ════════════════════════════════════ */
+.price-summary {
+    margin: 28px 36px 0;
+    padding-top: 20px;
+    border-top: 2px solid var(--dark);
+}
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 5px 0;
+}
+.price-row .p-label { font-family:'EB Garamond',serif; font-size:17px; color:var(--text-mid); }
+.price-row .p-value { font-family:'Inter',sans-serif; font-size:14px; font-weight:600; color:var(--dark); }
+.price-row.strike   .p-value { text-decoration:line-through; color:var(--text-faint); font-weight:400; }
+.price-row.discount .p-value { color:var(--green); }
+
+/* bump line — hidden by default, shown when checked */
+.price-row.bump-line {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0;
+    transition: max-height 0.25s ease, opacity 0.2s ease, padding 0.2s ease;
+}
+.price-row.bump-line.show {
+    max-height: 40px;
+    opacity: 1;
+    padding: 5px 0;
+}
+
+.price-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-light);
+}
+.price-total .t-label { font-family:'Lora',serif; font-size:20px; font-weight:600; color:var(--dark); }
+.price-total .t-value { font-family:'Lora',serif; font-size:30px; font-weight:700; color:var(--gold); transition: all 0.2s; }
+
+/* guarantee — same structure as V11 */
+.guarantee-strip {
+    background: #f5f0e8;
+    border-top: 1px solid var(--rule-mid);
+    border-bottom: 1px solid var(--rule-mid);
+    padding: 26px 36px;
+    margin: 28px 0 0;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+.guarantee-icon { font-size:28px; flex-shrink:0; margin-top:2px; }
+.guarantee-text h4 {
+    font-family:'Inter',sans-serif; font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1px; color:var(--dark); margin-bottom:5px;
+}
+.guarantee-text p { font-family:'EB Garamond',serif; font-size:15px; color:var(--text-mid); line-height:1.6; }
+
+/* ═══ RIGHT COL — PAYMENT FORM ═════════════════════════ */
+.form-col {
+    background: var(--bg-page);
+    box-shadow: 0 2px 40px rgba(44,36,32,0.1);
+    position: sticky;
+    top: 32px;
+}
+.form-col::before {
+    content: '';
+    display: block;
+    height: 22px;
+    background: linear-gradient(180deg, var(--bg-envelope) 0%, var(--bg-page) 100%);
+    border-bottom: 1px solid var(--rule-mid);
+}
+
+.form-head {
+    padding: 26px 32px 0;
+    text-align: center;
+}
+.form-head .lock-row {
+    font-family:'Inter',sans-serif; font-size:10px; font-weight:600;
+    color:var(--text-muted); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;
+}
+.form-head h3 {
+    font-family:'Lora',Georgia,serif; font-size:21px; font-weight:600; color:var(--dark);
+}
+
+.form-body { padding: 28px 32px 36px; }
+
+/* fields */
+.field { margin-bottom: 16px; }
+.field label {
+    font-family:'Inter',sans-serif; font-size:10px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted);
+    display:block; margin-bottom:6px;
+}
+.field input {
+    width:100%; padding:11px 14px;
+    border:1.5px solid var(--rule-mid); background:#fff;
+    font-family:'Inter',sans-serif; font-size:14px; color:var(--dark);
+    outline:none; transition:border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(181,132,90,0.1); }
+.field input::placeholder { color:#c5bfb5; }
+.field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+/* card brands */
+.card-brands { display:flex; gap:5px; margin-bottom:10px; }
+.card-brands .brand {
+    width:36px; height:23px; background:var(--rule-light); border-radius:3px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Inter',sans-serif; font-size:7.5px; font-weight:700;
+    color:var(--text-muted); text-transform:uppercase; letter-spacing:0.2px;
+}
+
+/* pay button */
+.btn-pay {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; background:var(--warm); color:#f0ebe3;
+    font-family:'Inter',sans-serif; font-size:14px; font-weight:600;
+    text-transform:uppercase; letter-spacing:1.2px;
+    padding:18px 20px; border:none; cursor:pointer; margin-top:6px;
+    transition: background 0.2s, transform 0.1s;
+}
+.btn-pay:hover { background:var(--dark); transform:translateY(-1px); }
+.btn-pay:active { transform:translateY(0); }
+.btn-pay .btn-amount {
+    font-size:17px; font-weight:700; color:var(--gold-light); transition: all 0.2s;
+}
+
+/* consent checkbox — sits above button */
+.consent-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+.consent-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: var(--gold);
+}
+.consent-row label {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    cursor: pointer;
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* sub-text */
+.btn-sub {
+    text-align:center; margin-top:14px;
+    font-family:'Inter',sans-serif; font-size:10.5px; color:var(--text-muted); line-height:1.7;
+}
+
+/* trust row */
+.trust-row { display:flex; justify-content:center; gap:18px; margin-top:20px; flex-wrap:wrap; }
+.trust-item {
+    display:flex; align-items:center; gap:5px;
+    font-family:'Inter',sans-serif; font-size:9.5px; color:var(--text-muted); font-weight:500;
+}
+.trust-item .t-icon { font-size:12px; }
+
+/* ═══ RESPONSIVE ═══════════════════════════════════════ */
+@media (max-width: 780px) {
+    .checkout-page { grid-template-columns:1fr; padding:28px 16px 70px; gap:24px; }
+    .form-col { position:static; order:-1; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="top-strip">
+    <span>🔒 Secure Checkout &nbsp;·&nbsp; SSL Encrypted &nbsp;·&nbsp; 256-bit Protection</span>
+</div>
+
+<!-- CHECKOUT GRID -->
+<div class="checkout-page">
+
+    <!-- ════════════════════════════════
+         LEFT — ORDER SUMMARY
+         ════════════════════════════════ -->
+    <div class="order-col">
+
+        <div class="order-head">
+            <div class="label">Your Order</div>
+            <h2>30 Funnel Patterns: The Complete Library</h2>
+            <p class="subtitle">Every pattern. Every psychology breakdown. Every framework — in one place.</p>
+        </div>
+
+        <div class="rule"></div>
+        <div class="rule-short"></div>
+
+        <div class="includes">
+            <div class="includes-label">What You're Getting</div>
+
+            <div class="include-row">
+                <div class="include-check">✓</div>
+                <div class="include-content">
+                    <strong>The Complete 30-Pattern Library</strong>
+                    <span>All 30 patterns — psychology, mechanism, when to use, real examples, and the #1 mistake to avoid for each</span>
+                </div>
+            </div>
+            <div class="include-row">
+                <div class="include-check">✓</div>
+                <div class="include-content">
+                    <strong>Pattern Recognition Video Training</strong>
+                    <span>3 modules. Learn to spot patterns in any funnel within 60 seconds — with live analysis</span>
+                </div>
+            </div>
+            <div class="include-row">
+                <div class="include-check">✓</div>
+                <div class="include-content">
+                    <strong>Pattern Stacking Frameworks</strong>
+                    <span>Pre-built sequences for 12 offer types. Decision trees for any funnel you build.</span>
+                </div>
+            </div>
+            <div class="include-row">
+                <div class="include-check">✓</div>
+                <div class="include-content">
+                    <strong>Funnel Diagnostic Tool</strong>
+                    <span>Score any funnel in 5 minutes. Identify what's missing. Prioritize fixes by impact.</span>
+                </div>
+            </div>
+            <div class="include-row">
+                <div class="include-check">✓</div>
+                <div class="include-content">
+                    <strong>Lifetime Access + All Future Updates</strong>
+                    <span>One payment. Keep forever. New patterns added free — no subscription, ever.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDER BUMP -->
+        <div class="bump-wrapper" id="bumpBox" onclick="toggleBump()">
+            <input type="checkbox" id="bumpCb">
+            <div class="bump-check"></div>
+            <div class="bump-content">
+                <div class="bump-badge">Add to Your Order</div>
+                <h4>Pattern Mastery Certification + Private Coaching Call</h4>
+                <p>Get certified in funnel pattern analysis. Plus a 30-minute 1-on-1 coaching call to apply the patterns directly to your own funnel.</p>
+                <div class="bump-price">
+                    <span class="now">$27</span>
+                    <span class="was">$97</span>
+                    <span class="save">Save $70</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDER BUMP 2 -->
+        <div class="bump-wrapper" id="bump2Box" onclick="toggleBump2()">
+            <input type="checkbox" id="bump2Cb">
+            <div class="bump-check"></div>
+            <div class="bump-content">
+                <div class="bump-badge">Add to Your Order</div>
+                <h4>Fast-Track Implementation Guide + Video Tutorials</h4>
+                <p>Step-by-step video walkthroughs showing you exactly how to apply each pattern to your funnel. Plus ready-to-use checklists and templates — no guesswork, just implementation.</p>
+                <div class="bump-price">
+                    <span class="now">$17</span>
+                    <span class="was">$47</span>
+                    <span class="save">Save $30</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRICE SUMMARY -->
+        <div class="price-summary">
+            <div class="price-row strike">
+                <span class="p-label">Regular Price</span>
+                <span class="p-value">$197.00</span>
+            </div>
+            <div class="price-row discount">
+                <span class="p-label">Launch Discount</span>
+                <span class="p-value">−$150.00</span>
+            </div>
+            <div class="price-row">
+                <span class="p-label">30 Funnel Patterns Library</span>
+                <span class="p-value">$47.00</span>
+            </div>
+            <div class="price-row bump-line" id="bumpLine">
+                <span class="p-label">Certification + Coaching Call</span>
+                <span class="p-value">+$27.00</span>
+            </div>
+            <div class="price-row bump-line" id="bump2Line">
+                <span class="p-label">Implementation Guide + Videos</span>
+                <span class="p-value">+$17.00</span>
+            </div>
+            <div class="price-total">
+                <span class="t-label">Total Due Today</span>
+                <span class="t-value" id="totalPrice">$47.00</span>
+            </div>
+        </div>
+
+        <!-- GUARANTEE -->
+        <div class="guarantee-strip">
+            <div class="guarantee-icon">🛡️</div>
+            <div class="guarantee-text">
+                <h4>7-Day Money-Back Guarantee</h4>
+                <p>Go through the library. Apply the patterns. If it doesn't change how you build funnels — for any reason — email me within 7 days. Full refund. No questions. You risk nothing.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ════════════════════════════════
+         RIGHT — PAYMENT FORM
+         ════════════════════════════════ -->
+    <div class="form-col">
+
+        <div class="form-head">
+            <div class="lock-row">🔒 Secure Checkout</div>
+            <h3>Complete Your Purchase</h3>
+        </div>
+
+        <div class="form-body">
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" placeholder="you@example.com">
+            </div>
+
+            <div style="height:1px; background:var(--rule-light); margin:20px 0 18px;"></div>
+
+            <div class="card-brands">
+                <div class="brand">Visa</div>
+                <div class="brand">MC</div>
+                <div class="brand">Amex</div>
+                <div class="brand">PayPal</div>
+            </div>
+
+            <div class="field">
+                <label>Card Number</label>
+                <input type="text" placeholder="1234  5678  9012  3456">
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label>Expiry Date</label>
+                    <input type="text" placeholder="MM / YY">
+                </div>
+                <div class="field">
+                    <label>CVC</label>
+                    <input type="text" placeholder="123">
+                </div>
+            </div>
+            <div class="field">
+                <label>Name on Card</label>
+                <input type="text" placeholder="Full name as it appears">
+            </div>
+
+            <!-- CONSENT CHECKBOX -->
+            <div class="consent-row">
+                <input type="checkbox" id="consentCb">
+                <label for="consentCb">I agree to the <a href="#" style="color:var(--gold); text-decoration:underline;">terms and conditions</a> and confirm my purchase.</label>
+            </div>
+
+            <!-- PAY BUTTON -->
+            <button class="btn-pay">
+                <span>🔒</span>
+                <span>Get instant access</span>
+                <span class="btn-amount" id="btnAmount">$47.00</span>
+            </button>
+
+            <p class="btn-sub">
+                One-time payment · Instant delivery · No subscription<br>
+                Charged to the card above
+            </p>
+
+            <div class="trust-row">
+                <div class="trust-item"><span class="t-icon">🔒</span> SSL Encrypted</div>
+                <div class="trust-item"><span class="t-icon">🛡️</span> Fraud Protected</div>                
+                <div class="trust-item"><span class="t-icon">💳</span> PCI Compliant</div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ═══ BUMP LOGIC ═══════════════════════════════════════ -->
+<script>
+(function () {
+  const bump1 = {
+    box: document.getElementById('bumpBox'),
+    cb: document.getElementById('bumpCb'),
+    line: document.getElementById('bumpLine'),
+    price: 27
+  };
+
+  const bump2 = {
+    box: document.getElementById('bump2Box'),
+    cb: document.getElementById('bump2Cb'),
+    line: document.getElementById('bump2Line'),
+    price: 17
+  };
+
+  const totalEl = document.getElementById('totalPrice');
+  const btnAmt  = document.getElementById('btnAmount');
+
+  const BASE_PRICE = 47;
+
+  function updateUI(bump) {
+    bump.box.classList.toggle('checked', bump.cb.checked);
+    bump.line.classList.toggle('show', bump.cb.checked);
+  }
+
+  function updateTotal() {
+    let total = BASE_PRICE;
+    if (bump1.cb.checked) total += bump1.price;
+    if (bump2.cb.checked) total += bump2.price;
+
+    const display = `$${total}.00`;
+    totalEl.textContent = display;
+    btnAmt.textContent  = display;
+  }
+
+  function bindBump(bump) {
+    bump.box.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'INPUT') {
+        bump.cb.checked = !bump.cb.checked;
+      }
+      updateUI(bump);
+      updateTotal();
+    });
+
+    bump.cb.addEventListener('change', () => {
+      updateUI(bump);
+      updateTotal();
+    });
+  }
+
+  bindBump(bump1);
+  bindBump(bump2);
+})();
+</script>
+
+
+</body>
+</html>
